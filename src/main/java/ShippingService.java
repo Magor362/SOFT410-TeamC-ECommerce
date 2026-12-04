@@ -6,12 +6,9 @@ public class ShippingService {
         StringBuilder label = new StringBuilder();
         label.append("=== SHIPPING LABEL ===\n");
         label.append("ORDER ID: ").append(order.getOrderId()).append("\n");
-        label.append("RECIPIENT: ").append(c.name).append("\n");
-        label.append("ADDRESS: ").append(c.addressLine1).append("\n");
-        label.append("LOCATION: ").append(c.city).append(", ")
-                .append(c.state).append(" ").append(c.zipCode).append("\n");
-        label.append("COUNTRY: ").append(c.country).append("\n");
-        label.append("PHONE: ").append(c.phone).append("\n");
+        label.append("RECIPIENT: ").append(c.getName()).append("\n");
+        label.append(c.getAddress().formatForLabel());
+        label.append("PHONE: ").append(c.getPhone()).append("\n");
         return label.toString();
     }
 
@@ -30,7 +27,7 @@ public class ShippingService {
 
 
         for (OrderItem orderItem : order.getItems()) {
-            if (orderItem.getItem().getCategory().equalsIgnoreCase("FRAGILE")) {
+            if (orderItem.isFragile()) {
                 baseCost += 5.0; 
             }
         }
