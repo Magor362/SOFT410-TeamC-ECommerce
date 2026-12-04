@@ -30,7 +30,7 @@ public class Order {
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
 
-    public String getCustomerTier() {
+    public CustomerTier getCustomerTier() {
         return customer.getTier();
     }
 
@@ -40,6 +40,10 @@ public class Order {
             subtotal += item.calculateLineTotal();
         }
         return subtotal;
+    }
+
+    public double calculateTax() {
+        return TaxCalculator.calculateTax(calculateRawSubtotal());
     }
 
     public double calculateTotalWeight() {

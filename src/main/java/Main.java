@@ -5,7 +5,7 @@
 public class Main {
     public static void main(String[] args) {
         Customer customer = new Customer("C001", "Jane Doe", "jane@example.com", "555-0100",
-                "123 Main St", "Erie", "PA", "16501", "USA", "GOLD");
+                "123 Main St", "Erie", "PA", "16501", "USA", CustomerTier.GOLD);
 
         Order order = new Order("ORD-1001", customer, 1);
         order.addItem(new OrderItem(new Item("I-1", "Laptop", 899.99, 2.0, "ELECTRONICS"), 1));

@@ -4,10 +4,13 @@ public class Customer {
     private final String email;
     private final String phone;
     private final Address address;
-    private final String tier; // "REGULAR", "SILVER", "GOLD", "PLATINUM"
+    private final CustomerTier tier;
 
     public Customer(String customerId, String name, String email, String phone,
-                    Address address, String tier) {
+                    Address address, CustomerTier tier) {
+        if (tier == null) {
+            throw new IllegalArgumentException("Customer tier must not be null");
+        }
         this.customerId = customerId;
         this.name = name;
         this.email = email;
@@ -19,7 +22,7 @@ public class Customer {
     /** Original 10-argument constructor, kept so existing callers still compile. */
     public Customer(String customerId, String name, String email, String phone,
                     String addressLine1, String city, String state, String zipCode,
-                    String country, String tier) {
+                    String country, CustomerTier tier) {
         this(customerId, name, email, phone,
                 new Address(addressLine1, city, state, zipCode, country), tier);
     }
@@ -29,5 +32,5 @@ public class Customer {
     public String getEmail() { return email; }
     public String getPhone() { return phone; }
     public Address getAddress() { return address; }
-    public String getTier() { return tier; }
+    public CustomerTier getTier() { return tier; }
 }
