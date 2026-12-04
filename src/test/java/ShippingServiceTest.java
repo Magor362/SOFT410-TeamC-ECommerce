@@ -19,7 +19,7 @@ class ShippingServiceTest {
             "3, 1.0,  51.50"
     })
     void zoneAndWeightPricing(int zone, double weightKg, double expected) {
-        Order order = TestData.order(zone, "REGULAR", TestData.line("BOOKS", weightKg, 1));
+        Order order = TestData.order(zone, CustomerTier.REGULAR, TestData.line("BOOKS", weightKg, 1));
         assertEquals(expected, shipping.calculateShippingCost(order), 0.005);
     }
 
@@ -31,19 +31,19 @@ class ShippingServiceTest {
 
     @Test
     void fragileLineAddsFiveDollars() {
-        Order order = TestData.order(1, "REGULAR", TestData.line("FRAGILE", 1.5, 1));
+        Order order = TestData.order(1, CustomerTier.REGULAR, TestData.line("FRAGILE", 1.5, 1));
         assertEquals(10.00, shipping.calculateShippingCost(order), 0.005);
     }
 
     @Test
     void lowercaseFragileStillCounts() {
-        Order order = TestData.order(1, "REGULAR", TestData.line("fragile", 1.5, 1));
+        Order order = TestData.order(1, CustomerTier.REGULAR, TestData.line("fragile", 1.5, 1));
         assertEquals(10.00, shipping.calculateShippingCost(order), 0.005);
     }
 
     @Test
     void twoFragileLinesAddTenDollars() {
-        Order order = TestData.order(2, "REGULAR",
+        Order order = TestData.order(2, CustomerTier.REGULAR,
                 TestData.line("FRAGILE", 1.5, 1), TestData.line("FRAGILE", 1.5, 1));
         assertEquals(20.00, shipping.calculateShippingCost(order), 0.005);
     }
@@ -51,7 +51,7 @@ class ShippingServiceTest {
     @Test
     @DisplayName("Fragile fee is per LINE, not per unit (current rule, to confirm with team)")
     void fragileFeePerLine() {
-        Order order = TestData.order(1, "REGULAR", TestData.line("FRAGILE", 1.5, 3));
+        Order order = TestData.order(1, CustomerTier.REGULAR, TestData.line("FRAGILE", 1.5, 3));
         assertEquals(10.00, shipping.calculateShippingCost(order), 0.005);
     }
 

@@ -42,22 +42,21 @@ class InputValidationTest {
     @ParameterizedTest(name = "TC8: zone {0} is rejected")
     @ValueSource(ints = {0, -1, 4})
     void invalidZoneRejected(int zone) {
-        var e = assertThrows(IllegalArgumentException.class, () -> new Order("O1", TestData.customer("GOLD"), zone));
+        var e = assertThrows(IllegalArgumentException.class,
+                () -> new Order("O1", TestData.customer(CustomerTier.GOLD), zone));
         assertEquals("Shipping zone must be 1, 2 or 3: " + zone, e.getMessage());
     }
 
     @Test
     @DisplayName("TC7: null tier throws IllegalArgumentException, not NullPointerException")
     void nullTierRejected() {
-        Order order = TestData.order(1, null, TestData.line("BOOKS", 1.0, 1));
-        assertThrows(IllegalArgumentException.class, () -> new DiscountManager().applyTierDiscount(order));
+        assertThrows(IllegalArgumentException.class, () -> CustomerTier.from(null));
     }
 
     @ParameterizedTest(name = "unknown tier \"{0}\" is rejected")
     @ValueSource(strings = {"DIAMOND", "gold"})
     void unknownTierRejected(String tier) {
-        Order order = TestData.order(1, tier, TestData.line("BOOKS", 1.0, 1));
-        assertThrows(IllegalArgumentException.class, () -> new DiscountManager().applyTierDiscount(order));
+        assertThrows(IllegalArgumentException.class, () -> CustomerTier.from(tier));
     }
 
     // --- valid input still works exactly as before ---
@@ -75,7 +74,7 @@ class InputValidationTest {
     @ParameterizedTest(name = "zone {0} is accepted")
     @ValueSource(ints = {1, 2, 3})
     void validZonesAccepted(int zone) {
-        assertDoesNotThrow(() -> new Order("O1", TestData.customer("GOLD"), zone));
+        assertDoesNotThrow(() -> new Order("O1", TestData.customer(CustomerTier.GOLD), zone));
     }
 
     @Test

@@ -54,20 +54,20 @@ class CustomerEncapsulationTest {
 
     @Test
     void customerGettersReturnConstructorValues() {
-        Customer c = TestData.customer("GOLD");
+        Customer c = TestData.customer(CustomerTier.GOLD);
         assertAll(
                 () -> assertEquals("C001", c.getCustomerId()),
                 () -> assertEquals("Jane Doe", c.getName()),
                 () -> assertEquals("jane@example.com", c.getEmail()),
                 () -> assertEquals("555-0100", c.getPhone()),
-                () -> assertEquals("GOLD", c.getTier()));
+                () -> assertEquals(CustomerTier.GOLD, c.getTier()));
     }
 
     @Test
     @DisplayName("Old 10-argument constructor builds the Address")
     void oldConstructorBuildsAddress() {
         assertEquals(new Address("123 Main St", "Erie", "PA", "16501", "USA"),
-                TestData.customer("GOLD").getAddress());
+                TestData.customer(CustomerTier.GOLD).getAddress());
     }
 
     @Test
@@ -89,9 +89,9 @@ class CustomerEncapsulationTest {
     @DisplayName("New Address constructor gives the same label as the old constructor")
     void newConstructorSameLabel() {
         Customer viaAddress = new Customer("C001", "Jane Doe", "jane@example.com", "555-0100",
-                new Address("123 Main St", "Erie", "PA", "16501", "USA"), "GOLD");
+                new Address("123 Main St", "Erie", "PA", "16501", "USA"), CustomerTier.GOLD);
         Order a = new Order("ORD-1001", viaAddress, 1);
-        Order b = new Order("ORD-1001", TestData.customer("GOLD"), 1);
+        Order b = new Order("ORD-1001", TestData.customer(CustomerTier.GOLD), 1);
         ShippingService shipping = new ShippingService();
         assertEquals(shipping.generateShippingLabel(b), shipping.generateShippingLabel(a));
     }
