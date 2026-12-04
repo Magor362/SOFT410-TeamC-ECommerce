@@ -1,30 +1,56 @@
 public class DiscountManager {
 
+    /** Changed Part */
+
+    private enum Tier {
+        REGULAR {
+            @Override
+            double discountRate(double subtotal) {
+                return subtotal > 500 ? 0.02 : 0.0;
+            }
+        },
+        SILVER {
+            @Override
+            double discountRate(double subtotal) {
+                return 0.05 + (subtotal > 500 ? 0.02 : 0.0);
+            }
+        },
+        GOLD {
+            @Override
+            double discountRate(double subtotal) {
+                return 0.10 + (subtotal > 1000 ? 0.05 : 0.0);
+            }
+        },
+        PLATINUM {
+            @Override
+            double discountRate(double subtotal) {
+                return 0.20;
+            }
+        },
+        UNKNOWN {
+            @Override
+            double discountRate(double subtotal) {
+                return 0.0;
+            }
+        };
+
+        abstract double discountRate(double subtotal);
+
+        static Tier from(String value) {
+            for (Tier tier : values()) {
+                if (tier.name().equals(value)) {
+                    return tier;
+                }
+            }
+            return UNKNOWN;
+        }
+    }
+
+    /** End of Changed Part */
+
     public double applyTierDiscount(Order order) {
         double subtotal = order.calculateRawSubtotal();
-        String tier = order.getCustomerTier();
-
-        double discountRate = 0.0;
-
-        switch (tier) {
-            case "REGULAR":
-                if (subtotal > 500) discountRate = 0.02;
-                break;
-            case "SILVER":
-                discountRate = 0.05;
-                if (subtotal > 500) discountRate += 0.02;
-                break;
-            case "GOLD":
-                discountRate = 0.10;
-                if (subtotal > 1000) discountRate += 0.05;
-                break;
-            case "PLATINUM":
-                discountRate = 0.20;
-                break;
-            default:
-                discountRate = 0.0;
-                break;
-        }
+        double discountRate = Tier.from(order.getCustomerTier()).discountRate(subtotal);
 
         if (order.getItems().size() > 5) {
             discountRate += 0.03; // Bulk item discount rate
