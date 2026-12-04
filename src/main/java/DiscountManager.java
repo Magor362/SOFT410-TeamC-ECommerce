@@ -6,6 +6,10 @@ public class DiscountManager {
 
         double discountRate = 0.0;
 
+        if (tier == null) {
+            throw new IllegalArgumentException("Customer tier must not be null");
+        }
+
         switch (tier) {
             case "REGULAR":
                 if (subtotal > 500) discountRate = 0.02;
@@ -22,8 +26,7 @@ public class DiscountManager {
                 discountRate = 0.20;
                 break;
             default:
-                discountRate = 0.0;
-                break;
+                throw new IllegalArgumentException("Unknown customer tier: " + tier);
         }
 
         if (order.getItems().size() > 5) {

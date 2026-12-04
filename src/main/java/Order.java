@@ -9,6 +9,9 @@ public class Order {
     private int shippingZone;
 
     public Order(String orderId, Customer customer, int shippingZone) {
+        if (shippingZone < 1 || shippingZone > 3) {
+            throw new IllegalArgumentException("Shipping zone must be 1, 2 or 3: " + shippingZone);
+        }
         this.orderId = orderId;
         this.customer = customer;
         this.shippingZone = shippingZone;
@@ -27,16 +30,8 @@ public class Order {
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
 
-    public String getCustomerName() {
-        return customer.name;
-    }
-
-    public String getCustomerEmail() {
-        return customer.email;
-    }
-
     public String getCustomerTier() {
-        return customer.tier;
+        return customer.getTier();
     }
 
     public double calculateRawSubtotal() {
@@ -53,9 +48,5 @@ public class Order {
             totalWeight += item.calculateLineWeight();
         }
         return totalWeight;
-    }
-
-    public double calculateTax() {
-        return calculateRawSubtotal() * 0.10;
     }
 }
