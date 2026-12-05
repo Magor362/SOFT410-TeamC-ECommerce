@@ -1,6 +1,6 @@
 /**
  * Entry point added so the project can be run with `gradle run`.
- * The original E-Commerce3 classes are unchanged.
+ * Prints the sample order; the EMAIL total now matches the invoice (C1).
  */
 public class Main {
     public static void main(String[] args) {
