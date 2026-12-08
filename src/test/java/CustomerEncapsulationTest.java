@@ -25,12 +25,12 @@ class CustomerEncapsulationTest {
     }
 
     @Test
-    @DisplayName("EMAIL confirmation output unchanged (still shows bug C1 - Kieron's fix)")
+    @DisplayName("EMAIL confirmation: same layout, total fixed by C1 ($961.28 = invoice)")
     void emailOutputUnchanged() {
         assertEquals("Connecting to SMTP Server...\n"
                         + "Sending EMAIL to jane@example.com\n"
                         + "Dear Jane Doe, your order ORD-1001 is confirmed.\n"
-                        + "Total Amount (incl. tax 10%): $1068.0890000000002\n",
+                        + "Total Amount (incl. tax 10%): $961.28\n",
                 captureConfirmation("EMAIL"));
     }
 
@@ -38,7 +38,7 @@ class CustomerEncapsulationTest {
     void smsOutputUnchanged() {
         assertEquals("Connecting to SMS Gateway...\n"
                         + "Sending SMS to 555-0100\n"
-                        + "Order ORD-1001 confirmed. Total: $1068.0890000000002\n",
+                        + "Order ORD-1001 confirmed. Total: $961.28\n",
                 captureConfirmation("SMS"));
     }
 
